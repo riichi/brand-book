@@ -103,7 +103,8 @@ zmieniaj proporcji.
 
 Wokół logo zostaw wolną przestrzeń, w którą nie wchodzą tekst, grafiki ani
 krawędź nośnika. Jej minimalna szerokość to *X*, czyli średnica czerwonej kuli
-w znaku.
+w znaku. W przybliżeniu X to 1/10 wysokości logo (sygnet i logo z napisem
+mają tę samą wysokość).
 
 #let clear-space(body, x) = box(
   stroke: (paint: red, thickness: 0.6pt, dash: "dashed"),
@@ -321,13 +322,13 @@ czy nie wystarczy wersja biała.
       Krakowski \ Klub \ Chombo
     ]),
   ))[Nie zmieniaj fontu ani układu napisu],
-  dont(bg: green, logo("logo_text_path", width: w))[Nie stawiaj pełnego koloru na ciemnym tle],
+  dont(bg: green, logo("logo_text_path", width: w))[Nie wstawiaj pełnego koloru na ciemnym tle],
   dont(bg: green, outlined(white, w))[Nie dodawaj obrysu],
   dont(move(dx: -0.9cm, dy: 0.7cm, logo("logo_text_path", width: w * 1.3)))[Nie przycinaj logo],
   dont(
     bg: gradient.linear(..color.map.rainbow, angle: 30deg),
     logo-mono(color: white, width: w),
-  )[Nie stawiaj na tle o zmiennej jasności],
+  )[Nie wstawiaj na tle o zmiennej jasności],
   dont(image("examples/logo_low_quality.jpg", width: w))[Nie używaj plików niskiej jakości],
   dont(box(width: 100%, height: 100%)[
     #place(center + horizon, sign-without("16|20|22|26|28|30"))
@@ -382,9 +383,9 @@ Roboto jest darmowy (licencja SIL Open Font License) i dostępny w Google Fonts.
 
 Na kwadratowe i okrągłe pola (media społecznościowe, Discord, ikony aplikacji)
 umieść sygnet w pełnym kolorze na białym tle. Wysokość sygnetu to 70% boku pola.
-Sygnet jest przesunięty o X/2 w górę względem środka pola (korekta optyczna:
-dolna część znaku jest wizualnie cięższa). Nie dodawaj obrysu
-wokół znaku.
+Sygnet jest przesunięty o X/2 w górę i X/4 w lewo względem środka pola (korekta
+optyczna: dolna i prawa część znaku są wizualnie cięższe). Nie dodawaj obrysu
+wokół znaku. Gotowy plik: `logo_square.svg` (także `logo_square.png`).
 
 #let avatar(shape) = {
   let size = 2.6cm
@@ -395,7 +396,7 @@ wokół znaku.
     height: size,
     fill: white,
     inset: 0pt,
-    align(center + horizon, move(dy: -x / 2, logo("logo", height: h))),
+    align(center + horizon, move(dx: -x / 4, dy: -x / 2, logo("logo", height: h))),
   )
 }
 #grid(
@@ -446,6 +447,7 @@ używaj plików SVG, PNG tylko tam, gdzie wektor nie jest obsługiwany.
   `logo.svg`, [sygnet, pełny kolor (także `logo.png`)],
   `logo_mono.svg`, [sygnet, czarny],
   `logo_mono_white.svg`, [sygnet, biały],
+  `logo_square.svg`, [sygnet na kwadratowym białym polu, do avatarów (także `logo_square.png`)],
   `logo_text_path.svg`, [logo z napisem, pełny kolor (także `logo_text_path.png`)],
   `logo_text_mono.svg`, [logo z napisem, czarne],
   `logo_text_mono_white.svg`, [logo z napisem, białe],
