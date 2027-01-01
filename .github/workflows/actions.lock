@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/build.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
-        - 'typst-community/setup-typst@v5.3.2'
+        - 'typst-community/setup-typst@v5.3.3'
     '.github/workflows/lint.yml':
         - 'actions/checkout@v7.0.1'
         - 'j178/prek-action@v3.1.1'
@@ -26,8 +26,8 @@ dependencies:
         commit: 'sha1-7b101f8338a08d2bd6fdb3625e4e7692428763a3'
         owner_id: 10510431
         repo_id: 1052387486
-    'typst-community/setup-typst@v5.3.2':
-        ref: 'v5.3.2'
-        commit: 'sha1-00ad6338f0b34724ea002136bfb701a6c18585b0'
+    'typst-community/setup-typst@v5.3.3':
+        ref: 'v5.3.3'
+        commit: 'sha1-fbac17edf51dfb2f55acc53e0519c58fc4c9f597'
         owner_id: 144882637
         repo_id: 625450644
